@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+  <title>C9 Draft &amp; Reflex Arena — Cloud9 Fan Minigame</title>
+  <meta name="description" content="A 60-second browser minigame: last-hit, dodge and make the call. Get an AI-coach analysis and a shareable player-style card. Unofficial fan project.">
+  <meta name="theme-color" content="#050b14">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- ============ GAME STAGE ============ -->
+  <div id="stage">
+    <canvas id="arena" aria-label="Game arena"></canvas>
+
+    <div id="hud" class="hidden">
+      <div class="hud-top">
+        <div class="hud-cell"><span class="lbl">SCORE</span><b id="hudScore">0</b></div>
+        <div class="hud-mid"><b id="hudTime">60</b><div class="timebar"><i id="timeFill"></i></div></div>
+        <div class="hud-cell right"><span class="lbl">COMBO</span><b id="hudCombo">0</b><small id="hudMult">×1.00</small></div>
+      </div>
+      <div id="hudPerk" class="hud-perk"></div>
+
+      <div id="decision" class="decision hidden">
+        <div class="dec-head">
+          <span class="dec-tag" id="decTag">CALL 1/4</span>
+          <span class="dec-vs"><b id="decAllies">3</b><small>v</small><b id="decEnemies">2</b></span>
+          <span class="dec-info" id="decInfo"></span>
+        </div>
+        <div class="dec-bar"><i id="decFill"></i></div>
+        <div class="dec-btns" id="decBtns"></div>
+        <div class="dec-result hidden" id="decResult"></div>
+      </div>
+    </div>
+
+    <div id="countdown" class="countdown hidden"></div>
+    <div id="pause" class="pause hidden"><div><b>PAUSED</b><span>click or press Esc to resume</span></div></div>
+  </div>
+
+  <button id="muteBtn" class="mute" aria-label="Toggle sound" title="Sound on/off (M)">🔊</button>
+  <div id="toast" class="toast hidden"></div>
+
+  <!-- ============ TITLE ============ -->
+  <section id="screen-title" class="screen">
+    <div class="panel">
+      <div class="eyebrow">CLOUD9 FAN MINIGAME</div>
+      <h1>C9 DRAFT <span>&amp;</span> REFLEX ARENA</h1>
+      <p class="tagline">60 seconds. Last-hit. Dodge. Make the call.<br>Then your AI coach reads your playstyle and hands you a player card.</p>
+
+      <div id="challengeBanner" class="banner hidden"></div>
+
+      <div class="howto">
+        <div><i>🎯</i><b>LAST-HIT</b><span>Move with mouse / finger. Click a minion once its HP bar is <u>below the white notch</u> and inside your range ring.</span></div>
+        <div><i>⚠️</i><b>DODGE</b><span>Red zones explode after a short warning. Be outside when they flash.</span></div>
+        <div><i>🧠</i><b>CALL</b><span>Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or tap. Ahead → TAKE · Even → TAKE with ults, else TRADE · Behind → TRADE/RESET.</span></div>
+      </div>
+
+      <div class="start-row">
+        <input id="nick" maxlength="12" placeholder="Nickname (optional)" autocomplete="off" spellcheck="false">
+        <button id="startBtn" class="btn primary big">START</button>
+      </div>
+
+      <div class="lb"><h3>TOP RUNS (this device)</h3><ol id="lbTitle"></ol></div>
+      <p class="fine">Unofficial fan project — not affiliated with or endorsed by Cloud9 or JetBrains. All names, art and sounds are original. MIT licensed.</p>
+    </div>
+  </section>
+
+  <!-- ============ DRAFT ============ -->
+  <section id="screen-draft" class="screen hidden">
+    <div class="panel">
+      <div class="eyebrow">DRAFT PHASE</div>
+      <h2>PICK 1 PERK</h2>
+      <div class="draft-bar"><i id="draftFill"></i></div>
+      <div id="perkList" class="perks"></div>
+      <p class="fine">Press <kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd> or tap a card. Auto-pick when time runs out.</p>
+    </div>
+  </section>
+
+  <!-- ============ RESULT ============ -->
+  <section id="screen-result" class="screen hidden">
+    <div class="result-wrap">
+      <div class="card-col"><img id="cardImg" alt="Your result card"></div>
+      <div class="info-col">
+        <div class="eyebrow">AI COACH REPORT</div>
+        <h2 id="resTitle"></h2>
+        <div class="res-line"><span id="resRank" class="rankchip"></span><span id="resScore"></span></div>
+        <ul id="coachList" class="coach"></ul>
+        <div class="btn-row">
+          <button id="againBtn" class="btn primary">PLAY AGAIN</button>
+          <button id="saveBtn" class="btn">SAVE CARD</button>
+          <button id="shareBtn" class="btn">SHARE</button>
+          <button id="linkBtn" class="btn">COPY CHALLENGE LINK</button>
+        </div>
+        <div class="lb"><h3>TOP RUNS (this device)</h3><ol id="lbResult"></ol></div>
+        <div id="boothTimer" class="fine"></div>
+        <button id="homeBtn" class="linkbtn">← back to title</button>
+      </div>
+    </div>
+  </section>
+
+  <script src="js/core.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/fx.js"></script>
+  <script src="js/game.js"></script>
+  <script src="js/card.js"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

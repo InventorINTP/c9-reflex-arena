@@ -1,0 +1,11 @@
+{
+  "name": "c9-draft-reflex-arena",
+  "version": "1.0.0",
+  "description": "60-second Cloud9 fan minigame: last-hit, dodge, make the call. Static HTML/JS/CSS, no server.",
+  "private": true,
+  "license": "MIT",
+  "scripts": {
+    "start": "npx --yes serve .",
+    "test": "node tests/core.test.js"
+  }
+}
